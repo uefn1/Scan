@@ -31,6 +31,26 @@ button,.filebtn{min-height:42px;padding:8px 10px;border-radius:8px;font-size:14p
 .hint,small{font-size:11px}
 #resultPanel h2{font-size:16px!important}
 @media(min-width:600px){main{padding:20px 16px 24px}.panel{padding:14px}.actions{gap:8px}.actions button,.actions .filebtn{flex:1 1 130px}}
+
+/* Extra compact controls and workspace */
+body{font-size:14px;line-height:1.35}
+main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
+header{margin-bottom:7px}
+header .mark{display:none}
+header p{display:none}
+.panel{padding:7px;margin-bottom:7px;border-radius:9px}
+.actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:6px}
+button,.filebtn{min-height:36px;padding:6px 5px;font-size:12px;border-radius:7px}
+#stage{min-height:90px;border-radius:7px}
+#photo{max-height:48vh}
+.placeholder{padding:18px 8px;font-size:12px}
+.status{margin:5px 0 0;font-size:11px}
+.hint,footer{display:none}
+#resultPanel{padding:7px}
+#resultPanel h2{margin:0 0 6px!important}
+#result{max-height:45vh!important}
+#resultPanel .actions{margin-top:6px!important}
+@media(min-width:600px){main{padding:12px}.panel{padding:10px}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.actions button,.actions .filebtn{width:100%;flex:auto}}
 </style>
 </head>
 <body>
