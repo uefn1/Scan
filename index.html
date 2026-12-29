@@ -39,7 +39,7 @@ header{margin-bottom:7px}
 header .mark{display:none}
 header p{display:none}
 .panel{padding:7px;margin-bottom:7px;border-radius:9px}
-.actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:6px}#cameraBtn{grid-column:1/-1}#captureBtn{grid-column:1/-1;min-height:54px;font-size:16px}
 button,.filebtn{min-height:36px;padding:6px 5px;font-size:12px;border-radius:7px}
 #stage{min-height:90px;border-radius:7px}
 #photo{max-height:48vh}
@@ -50,7 +50,7 @@ button,.filebtn{min-height:36px;padding:6px 5px;font-size:12px;border-radius:7px
 #resultPanel h2{margin:0 0 6px!important}
 #result{max-height:45vh!important}
 #resultPanel .actions{margin-top:6px!important}
-@media(min-width:600px){main{padding:12px}.panel{padding:10px}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.actions button,.actions .filebtn{width:100%;flex:auto}}
+@media(min-width:600px){main{padding:12px}.panel{padding:10px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#cameraBtn,#captureBtn{grid-column:1/-1}#captureBtn{min-height:54px;font-size:16px}.actions button,.actions .filebtn{width:100%;flex:auto}}
 </style>
 </head>
 <body>
@@ -58,9 +58,9 @@ button,.filebtn{min-height:36px;padding:6px 5px;font-size:12px;border-radius:7px
 <header><div class="mark">S</div><div><h1>Scan</h1><p>書類を撮影して、四角く補正</p></div></header>
 <section class="panel">
 <div class="actions">
+<label class="filebtn" for="file">画像ファイルを選択</label><input id="file" type="file" accept="image/*">
 <button class="primary" id="cameraBtn">カメラを起動</button>
 <button id="captureBtn" disabled>撮影する</button>
-<label class="filebtn" for="file">画像を選択</label><input id="file" type="file" accept="image/*" capture="environment">
 <button id="resetBtn" disabled>範囲をリセット</button>
 </div>
 <div id="stage"><div class="placeholder" id="placeholder">カメラで撮影するか、画像を選択してください。<br><small>4つの角をドラッグして書類の角に合わせます。</small></div><img id="photo" alt="補正対象の画像" hidden><canvas id="overlay"></canvas></div>
