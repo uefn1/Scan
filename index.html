@@ -58,7 +58,7 @@ button,.filebtn{min-height:36px;padding:6px 5px;font-size:12px;border-radius:7px
 <header><div class="mark">S</div><div><h1>Scan</h1><p>書類を撮影して、四角く補正</p></div></header>
 <section class="panel">
 <div class="actions">
-<label class="filebtn" for="file">画像ファイルを選択</label><input id="file" type="file" accept="image/*">
+<button type="button" class="filebtn" id="chooseFileBtn">画像ファイルを選択</button><input id="file" type="file" accept="image/*">
 <button class="primary" id="cameraBtn">カメラを起動</button>
 <button id="captureBtn" disabled>撮影する</button>
 <button id="resetBtn" disabled>範囲をリセット</button>
@@ -73,7 +73,7 @@ button,.filebtn{min-height:36px;padding:6px 5px;font-size:12px;border-radius:7px
 </main>
 <video id="video" autoplay playsinline muted hidden></video>
 <script>
-const file=document.getElementById('file'),photo=document.getElementById('photo'),overlay=document.getElementById('overlay'),stage=document.getElementById('stage'),placeholder=document.getElementById('placeholder'),status=document.getElementById('status'),video=document.getElementById('video');
+const file=document.getElementById('file'),chooseFileBtn=document.getElementById('chooseFileBtn'),photo=document.getElementById('photo'),overlay=document.getElementById('overlay'),stage=document.getElementById('stage'),placeholder=document.getElementById('placeholder'),status=document.getElementById('status'),video=document.getElementById('video');
 const cameraBtn=document.getElementById('cameraBtn'),captureBtn=document.getElementById('captureBtn'),resetBtn=document.getElementById('resetBtn'),correctBtn=document.getElementById('correctBtn'),downloadBtn=document.getElementById('downloadBtn'),result=document.getElementById('result'),resultPanel=document.getElementById('resultPanel');
 let stream=null,points=[],drag=-1,scale=1,offsetX=0,offsetY=0,processedUrl=null,cvReady=false,cvLoading=false;
 function setStatus(t){status.textContent=t}
@@ -81,7 +81,7 @@ async function onCvReady(){if(!window.cv)return;try{if(typeof window.cv.then==='
 function loadCv(){if(window.cv){onCvReady();return}const urls=['https://github.com/uefn1/Scan/releases/download/assets/opencv.js','https://docs.opencv.org/4.10.0/opencv.js','https://cdn.jsdelivr.net/npm/@opencv.js/wasm@4.0.0/opencv.js'];let i=0;function next(){if(i>=urls.length){setStatus('補正ライブラリを取得できません。通信環境を確認して再読み込みしてください。');return}const s=document.createElement('script');s.src=urls[i++];s.async=true;s.onload=()=>{let n=0;const timer=setInterval(()=>{if(window.cv&&(cv.Mat||typeof cv.then==='function')){clearInterval(timer);onCvReady()}else if(++n>150){clearInterval(timer);next()}},200)};s.onerror=()=>next();document.head.appendChild(s)}next()}
 loadCv();
 function loadImage(src){photo.onload=()=>{photo.hidden=false;placeholder.hidden=true;points=[{x:0,y:0},{x:photo.naturalWidth,y:0},{x:photo.naturalWidth,y:photo.naturalHeight},{x:0,y:photo.naturalHeight}];resetBtn.disabled=false;correctBtn.disabled=!cvReady;resultPanel.hidden=true;draw();setStatus(cvReady?'四隅をドラッグして書類に合わせてください。':'画像を読み込みました。補正ライブラリの準備中です。')};photo.onerror=()=>setStatus('画像を読み込めませんでした。別の画像を選択してください。');photo.src=src}
-file.addEventListener('change',e=>{const f=e.target.files[0];if(f)loadImage(URL.createObjectURL(f))});
+chooseFileBtn.addEventListener('click',()=>file.click());\nfile.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;loadImage(URL.createObjectURL(f));file.value='';});
 cameraBtn.onclick=async()=>{try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;video.hidden=true;cameraBtn.textContent='カメラを起動';captureBtn.disabled=true;return}if(!navigator.mediaDevices?.getUserMedia)throw Error('カメラ非対応またはHTTPSではありません');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=stream;video.hidden=false;await video.play();captureBtn.disabled=false;cameraBtn.textContent='カメラを停止';setStatus('映像を確認して「撮影する」を押してください。')}catch(e){setStatus('カメラを利用できません。HTTPS接続とブラウザのカメラ権限を確認してください。')}};
 captureBtn.onclick=()=>{if(!video.videoWidth)return;const c=document.createElement('canvas');c.width=video.videoWidth;c.height=video.videoHeight;c.getContext('2d').drawImage(video,0,0);loadImage(c.toDataURL('image/jpeg',.95));if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;video.hidden=true;cameraBtn.textContent='カメラを起動';captureBtn.disabled=true}};
 function layout(){if(photo.hidden||!photo.naturalWidth)return;const r=photo.getBoundingClientRect(),s=stage.getBoundingClientRect();scale=r.width/photo.naturalWidth;offsetX=r.left-s.left;offsetY=r.top-s.top;overlay.width=Math.round(s.width*devicePixelRatio);overlay.height=Math.round(s.height*devicePixelRatio);overlay.style.width=s.width+'px';overlay.style.height=s.height+'px';draw()}
