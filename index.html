@@ -18,6 +18,19 @@ small,.hint{color:var(--muted);font-size:13px}.status{margin:10px 0 0;color:var(
 footer{text-align:center;color:var(--muted);font-size:12px;padding-top:8px}
 #result{width:100%;height:auto;object-fit:contain}
 @media(min-width:600px){main{padding:32px 20px 40px}.panel{padding:20px}.actions{display:flex;flex-wrap:wrap}.actions button,.actions .filebtn{width:auto;flex:1 1 160px}}
+
+/* Compact mobile-first layout */
+main{max-width:760px;padding:12px 10px calc(16px + env(safe-area-inset-bottom))}
+header{gap:8px;margin-bottom:10px}header .mark{width:32px;height:32px;border-radius:9px;font-size:18px}h1{font-size:20px}header p{font-size:12px}
+.panel{padding:10px;border-radius:12px;margin-bottom:10px}
+.actions{gap:6px;margin-bottom:8px}
+button,.filebtn{min-height:42px;padding:8px 10px;border-radius:8px;font-size:14px}
+#stage{min-height:130px;border-radius:9px}
+#photo{max-height:58vh}
+.status{font-size:12px;margin:7px 0 0}
+.hint,small{font-size:11px}
+#resultPanel h2{font-size:16px!important}
+@media(min-width:600px){main{padding:20px 16px 24px}.panel{padding:14px}.actions{gap:8px}.actions button,.actions .filebtn{flex:1 1 130px}}
 </style>
 </head>
 <body>
